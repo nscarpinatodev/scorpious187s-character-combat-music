@@ -1,15 +1,17 @@
 import { CONST } from './config.mjs';
+import { primaryGM, isPrimaryGM } from './lib.mjs';
 
 /**
  * Utility helper functions
  */
 
 /**
- * Get the first available GM user
- * @returns {object|null} First active GM user
+ * Get the GM every client agrees on (the shared library's election, which is
+ * core's active GM).
+ * @returns {object|null} The primary active GM user
  */
 export function getFirstAvailableGM() {
-  return game.users.filter((user) => user.isGM && user.active).sort((a, b) => a.id.localeCompare(b.id))[0] || null;
+  return primaryGM();
 }
 
 /**
@@ -17,7 +19,7 @@ export function getFirstAvailableGM() {
  * @returns {boolean} True if current user is head GM
  */
 export function isHeadGM() {
-  return game.user === getFirstAvailableGM();
+  return isPrimaryGM();
 }
 
 /**
